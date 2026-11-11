@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Save e configuracoes locais do jogo
+dados/*.json
+
+# Arquivos gerados pelas ferramentas
+assets/images/_exportados/
+docs/capturas/
+
+# Editor
+.vscode/

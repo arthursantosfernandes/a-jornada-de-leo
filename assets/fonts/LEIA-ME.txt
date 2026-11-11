@@ -1,0 +1,2 @@
+Opcional: coloque aqui um arquivo chamado fonte.ttf para o jogo usar essa fonte nos textos.
+Sem esse arquivo, o jogo usa a fonte padrao do Pygame.
