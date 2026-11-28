@@ -1,6 +1,6 @@
 """Gera as músicas e os efeitos sonoros do jogo (estilo chiptune) por síntese.
 
-Os arquivos de áudio já vêm prontos em assets/sounds/. Este script só é
+Os arquivos de áudio já vêm prontos em assets/sons/. Este script só é
 necessário se você quiser recriá-los ou alterar as melodias.
 
     pip install numpy
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 RATE = 22050
-ROOT = Path(__file__).resolve().parent.parent / "assets" / "sounds"
+ROOT = Path(__file__).resolve().parent.parent / "assets" / "sons"
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
 MINOR = [0, 2, 3, 5, 7, 8, 10]
 
@@ -116,7 +116,7 @@ def save(folder, name, signal, peak=0.8):
 
 # =========================================================================== efeitos sonoros
 def effects():
-    folder = ROOT / "effects"
+    folder = ROOT / "efeitos"
     arp = lambda notes, step, kind="square", vol=0.6, decay=6: join(
         *[tone(kind, midi(n), step, vol, decay) for n in notes])
     sounds = {
@@ -225,7 +225,7 @@ def compose(bpm, root, scale, chords, melody_a, melody_b=None, lead="square", dr
 
 
 def music():
-    folder = ROOT / "music"
+    folder = ROOT / "musicas"
     tracks = {
         "menu": compose(88, 69, MINOR, [0, 5, 2, 6, 0, 5, 3, 4],
                         "0/1 2/1 4/2 | 5/1 7/1 9/2 | 9/1.5 8/.5 6/2 | 8/1 6/1 8/2 |"

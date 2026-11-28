@@ -176,13 +176,16 @@ class OptionMenu(Screen):
 
 # =========================================================================== menu principal
 class MainMenu(OptionMenu):
-    top = 236
+    top = 222
+    spacing = 42
 
     def __init__(self, game):
         self.has_save = save_system.has_save()
-        super().__init__(game, [("new", "NOVO JOGO"), ("continue", "CONTINUAR"),
-                                ("settings", "CONFIGURAÇÕES"), ("credits", "CRÉDITOS"),
-                                ("quit", "SAIR")])
+        options = [("new", "NOVO JOGO"), ("continue", "CONTINUAR"), ("help", "COMO JOGAR"),
+                   ("settings", "CONFIGURAÇÕES"), ("credits", "CRÉDITOS"), ("quit", "SAIR")]
+        if S.WEB:
+            options.pop()                 # no navegador não existe "sair": basta fechar a aba
+        super().__init__(game, options)
         if self.has_save:
             self.selected = 1
         game.audio.play_music("menu")
@@ -196,6 +199,8 @@ class MainMenu(OptionMenu):
             game.new_game()
         elif option == "continue":
             game.continue_game()
+        elif option == "help":
+            game.screen = HowToPlayScreen(game, self)
         elif option == "settings":
             game.screen = SettingsScreen(game, self)
         elif option == "credits":
@@ -211,7 +216,9 @@ class MainMenu(OptionMenu):
         centered(surface, assets.text("A JORNADA DE LÉO", 72, S.GOLD, max_width=S.WIDTH - 60), 54)
         centered(surface, assets.text("O GUARDIÃO DAS ESTRELAS", 32, S.CYAN, max_width=S.WIDTH - 60), 138)
         self.draw_options(surface)
-        hint = "Setas: escolher   Enter: confirmar   M: silenciar   F11: tela cheia"
+        hint = "Setas: escolher   Enter: confirmar   M: silenciar"
+        if not S.WEB:
+            hint += "   F11: tela cheia"
         centered(surface, assets.text(hint, 16, S.GRAY, max_width=S.WIDTH - 60), S.HEIGHT - 30)
 
 
@@ -220,8 +227,11 @@ class SettingsScreen(OptionMenu):
     spacing = 54
 
     def __init__(self, game, back):
-        super().__init__(game, [("music", "Música"), ("sfx", "Efeitos"),
-                                ("fullscreen", "Tela cheia"), ("back", "VOLTAR")])
+        options = [("music", "Música"), ("sfx", "Efeitos"),
+                   ("fullscreen", "Tela cheia"), ("back", "VOLTAR")]
+        if S.WEB:
+            options.pop(2)                # tela cheia é controlada pela página
+        super().__init__(game, options)
         self.back = back
 
     def label(self, option, text):
@@ -293,6 +303,51 @@ class CreditsScreen(Screen):
         centered(surface, assets.text("Pressione qualquer tecla para voltar", 16, S.GRAY, max_width=S.WIDTH - 60), S.HEIGHT - 30)
 
 
+class HowToPlayScreen(Screen):
+    """Explica controles e regras. Aparece antes da fase 1 e pela opção COMO JOGAR."""
+
+    def __init__(self, game, back, start_game=False):
+        super().__init__(game)
+        self.back = back                  # tela para onde voltar (menu ou pausa)
+        self.start_game = start_game      # True = ao confirmar, começa a fase 1
+
+    def handle_event(self, event):
+        if event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_SPACE,
+                                                          pygame.K_ESCAPE, pygame.K_KP_ENTER):
+            self.game.audio.play("menu_select", 0.7)
+            if self.start_game:
+                self.game.begin_level(0)
+            else:
+                self.game.screen = self.back
+
+    def draw(self, surface):
+        draw_night_sky(surface, self.tick)
+        dim(surface, 120)
+        centered(surface, assets.text("COMO JOGAR", 48, S.GOLD, max_width=S.WIDTH - 60), 30)
+        controls = [("Andar", "A / D  ou  setas"), ("Correr", "Shift (segurando)"),
+                    ("Pular e salto duplo", "Espaço (de novo no ar)"), ("Rajada estelar", "X"),
+                    ("Pausar", "ESC  ou  P"), ("Silenciar o som", "M")]
+        if not S.WEB:
+            controls.append(("Tela cheia", "F11"))
+        y = 104
+        for action, key in controls:
+            label = assets.text(action, 20, S.CYAN)
+            surface.blit(label, (S.WIDTH // 2 - 24 - label.get_width(), y))
+            surface.blit(assets.text(key, 20), (S.WIDTH // 2 + 24, y))
+            y += 32
+        rules = ["Vença o chefe de cada fase e recupere os 3 fragmentos estelares.",
+                 "Moedas dão pontos. Poções recuperam vida. Cristais azuis salvam o progresso.",
+                 "Espinhos tiram vida; buracos, lava e água gelada derrotam na hora.",
+                 "Mordrak só leva dano quando o escudo dele cai."]
+        y += 14
+        for line in rules:
+            centered(surface, assets.text(line, 16, max_width=S.WIDTH - 60), y)
+            y += 26
+        if (self.tick // 30) % 2 == 0:
+            hint = "Enter: começar a aventura" if self.start_game else "Enter: voltar"
+            centered(surface, assets.text(hint, 16, S.GOLD, max_width=S.WIDTH - 60), S.HEIGHT - 34)
+
+
 class StoryScreen(Screen):
     """Introdução com a história, antes da primeira fase."""
 
@@ -301,8 +356,8 @@ class StoryScreen(Screen):
                                                           pygame.K_ESCAPE, pygame.K_KP_ENTER):
             if self.tick < len(STORY) * 45:
                 self.tick = len(STORY) * 45         # 1º toque: mostra todo o texto
-            else:
-                self.game.begin_level(0)
+            else:                                   # 2º toque: explica os controles
+                self.game.screen = HowToPlayScreen(self.game, None, start_game=True)
 
     def draw(self, surface):
         draw_night_sky(surface, self.tick)

@@ -3,6 +3,7 @@
 Tudo o que é "número mágico" (tamanho da tela, física, vida, velocidades)
 fica aqui, para ser fácil de ajustar sem procurar pelo código.
 """
+import sys
 from pathlib import Path
 
 # --------------------------------------------------------------------------- tela
@@ -12,12 +13,19 @@ WINDOW_SIZE = (1280, 720)         # tamanho inicial da janela (a imagem é ampli
 FPS = 60
 TILE = 32                         # tamanho de um bloco do cenário, em pixels
 
+# Verdadeiro quando o jogo roda dentro do navegador (versão web feita com pygbag)
+WEB = sys.platform == "emscripten"
+
 # --------------------------------------------------------------------------- pastas
-BASE_DIR = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    # jogo empacotado como .exe: assets/ e levels/ ficam ao lado do executável
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = BASE_DIR / "assets"
-IMAGES_DIR = ASSETS_DIR / "images"
-MUSIC_DIR = ASSETS_DIR / "sounds" / "music"
-EFFECTS_DIR = ASSETS_DIR / "sounds" / "effects"
+IMAGES_DIR = ASSETS_DIR / "img"                  # sprites, cenários e interface (PNG)
+MUSIC_DIR = ASSETS_DIR / "sons" / "musicas"       # trilhas em loop (OGG)
+EFFECTS_DIR = ASSETS_DIR / "sons" / "efeitos"     # efeitos sonoros (OGG)
 FONTS_DIR = ASSETS_DIR / "fonts"
 LEVELS_DIR = BASE_DIR / "levels"
 SAVE_DIR = BASE_DIR / "dados"
@@ -69,11 +77,11 @@ GRAY = (150, 150, 170)
 # --------------------------------------------------------------------------- créditos
 # Preencha aqui os nomes que aparecem na tela de CRÉDITOS.
 CREDITS = [
-    ("Desenvolvimento", "Arthur dos Santos Oliveira"),
+    ("Grupo G14", "Arthur, Murilo, Heitor, João Vitor, Diogo e Felipe"),
     ("Curso", "Engenharia de Software"),
     ("Instituição", "Universidade São Judas Tadeu"),
-    ("Professor(a)", "(preencher)"),
+    ("Professor", "Fabio Tadeu Doro"),
     ("Tecnologias", "Python 3 e Pygame-ce"),
     ("Arte e trilha sonora", "Geradas por código (originais)"),
-    ("Apoio", "Desenvolvido com auxílio de IA"),
+    ("Uso de IA", "Claude (Anthropic) - detalhes no README"),
 ]

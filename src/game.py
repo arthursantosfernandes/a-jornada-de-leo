@@ -1,4 +1,6 @@
 """Classe principal: janela, laço do jogo e troca de telas/fases."""
+import asyncio
+
 import pygame
 
 from . import assets
@@ -34,7 +36,9 @@ class Game:
 
     # ----------------------------------------------------------------- janela
     def _create_window(self):
-        if self.config["fullscreen"]:
+        if S.WEB:       # no navegador a página cuida do tamanho: sem ampliação por software
+            self.window = pygame.display.set_mode((S.WIDTH, S.HEIGHT))
+        elif self.config["fullscreen"]:
             self.window = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         else:
             self.window = pygame.display.set_mode(S.WINDOW_SIZE, pygame.RESIZABLE)
@@ -50,6 +54,8 @@ class Game:
         self.window.fill(S.BLACK)
 
     def toggle_fullscreen(self):
+        if S.WEB:
+            return      # no navegador use o botão de tela cheia da própria página
         self.config["fullscreen"] = not self.config["fullscreen"]
         self._create_window()
         self.save_config()
@@ -158,9 +164,12 @@ class Game:
                 self.window.blit(pygame.transform.scale(self.canvas, self.view.size), self.view)
         pygame.display.flip()
 
-    def run(self):
+    async def run(self):
+        """Laço principal. É assíncrono para também funcionar no navegador (pygbag):
+        o 'await asyncio.sleep(0)' devolve o controle à página a cada quadro."""
         while self.running:
             self.frame()
             self.clock.tick(S.FPS)
+            await asyncio.sleep(0)
         save_system.save_config(self.config)
         pygame.quit()

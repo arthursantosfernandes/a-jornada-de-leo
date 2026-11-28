@@ -2,12 +2,15 @@
 
     python tools/exportar_sprites.py
 
-Os PNGs são gravados em assets/images/_exportados/<pasta>/<nome>.png. Cada
-arquivo é uma tira horizontal com os quadros da animação lado a lado.
+Os PNGs são gravados em assets/img/<pasta>/<nome>.png, que é de onde o jogo
+carrega as imagens. Cada arquivo é uma tira horizontal com os quadros da
+animação lado a lado.
 
-Para usar arte própria no jogo: edite o PNG (ou desenhe outro com a mesma
-quantidade de quadros) e copie-o para assets/images/<pasta>/<nome>.png.
-O jogo passa a usar o arquivo no lugar do desenho feito por código.
+Para usar arte própria: edite o PNG em qualquer editor de imagem, mantendo a
+mesma quantidade de quadros. Se um PNG for apagado, o jogo volta a desenhar
+aquele sprite por código (src/art.py).
+
+Atenção: executar este script de novo SOBRESCREVE os PNGs de assets/img/.
 """
 import os
 import sys
@@ -25,7 +28,7 @@ from src import settings as S  # noqa: E402
 def main():
     pygame.init()
     pygame.display.set_mode((64, 64))
-    target = S.IMAGES_DIR / "_exportados"
+    target = S.IMAGES_DIR
     for key in art.all_keys():
         frames = art.generate(key)
         width = sum(frame.get_width() for frame in frames)

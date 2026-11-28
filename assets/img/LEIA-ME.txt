@@ -1,0 +1,10 @@
+Imagens do jogo (PNG). Cada arquivo e uma tira horizontal com os quadros da
+animacao lado a lado. O caminho do arquivo e a chave do sprite, por exemplo:
+    assets/img/player/idle.png
+    assets/img/enemies/slime.png
+    assets/img/backgrounds/forest_0.png
+
+Estas imagens foram desenhadas por codigo (src/art.py) e exportadas com
+"python tools/exportar_sprites.py". Podem ser editadas em qualquer editor de
+imagem, mantendo a mesma quantidade de quadros. Se um PNG for apagado, o jogo
+volta a desenhar aquele sprite por codigo.

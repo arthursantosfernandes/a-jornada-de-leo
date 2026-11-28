@@ -3,7 +3,7 @@
 Cada sprite do jogo tem uma função aqui que o desenha em baixa resolução e
 depois amplia 2x (visual de pixel art). Estes desenhos são os gráficos
 "provisórios" do projeto: para trocar qualquer um por arte própria, basta
-colocar um PNG em assets/images/<chave>.png (veja assets.py e o README).
+colocar um PNG em assets/img/<chave>.png (veja assets.py e o README).
 
 Uso:  art.generate("player/idle")  ->  lista de Surfaces (quadros da animação)
       art.frame_count("player/idle") -> quantidade de quadros

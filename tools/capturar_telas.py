@@ -38,17 +38,17 @@ def main():
         pygame.image.save(game.canvas, str(OUT / (name + ".png")))
         print("  ", name + ".png")
 
+    # Nomes fixos: o README.md aponta para estes arquivos.
     for _ in range(30):
         game.frame()
-    snap("01_menu")
-    game.screen = menu.SettingsScreen(game, game.screen)
-    snap("02_configuracoes")
+    snap("menu")
+    game.screen = menu.HowToPlayScreen(game, game.screen)
+    snap("como_jogar")
     game.screen = menu.StoryScreen(game)
     for _ in range(700):
         game.screen.update()
-    snap("03_historia")
+    snap("historia")
 
-    number = 4
     for index, info in enumerate(S.LEVELS):
         game.begin_level(index)
         game.god_mode = True
@@ -60,47 +60,37 @@ def main():
             game.screen.update()
             if game.level is not level:
                 break
-            if frame in (100, 900):
-                snap(f"{number:02d}_{info['id']}_{'a' if frame == 100 else 'b'}")
-                number += 1
+            if frame == 700:
+                snap(f"fase_{info['id']}")
             if level.fight and level.boss is not None:
                 fight_frames += 1
                 if fight_frames == 300:
-                    snap(f"{number:02d}_{info['id']}_chefe")
-                    number += 1
+                    snap(f"chefe_{info['id']}")
                 if info["id"] == "castle" and level.boss.state == "exhausted" and not took_weak:
                     took_weak = True
-                    snap(f"{number:02d}_mordrak_vulneravel")
-                    number += 1
+                    snap("mordrak_vulneravel")
             if level.fragment is not None and level.fragment.tick > 40 and not took_fragment:
                 took_fragment = True
-                snap(f"{number:02d}_{info['id']}_fragmento")
-                number += 1
+                snap(f"fragmento_{info['id']}")
         if index == 0:
-            snap(f"{number:02d}_fase_concluida")
-            number += 1
+            snap("fase_concluida")
     game.input_override = None
     game.god_mode = False
-    for _ in range(100):
+    for _ in range(550):
         game.screen.update()
-    snap(f"{number:02d}_final_fragmentos")
-    for _ in range(450):
-        game.screen.update()
-    snap(f"{number + 1:02d}_final_coracao")
+    snap("final")
     game.screen = menu.VictoryScreen(game)
-    snap(f"{number + 2:02d}_vitoria")
+    snap("vitoria")
     game.begin_level(1)
     for _ in range(200):
         game.screen.update()
     game.screen = menu.PauseScreen(game, game.screen)
-    snap(f"{number + 3:02d}_pausa")
+    snap("pausa")
     game.screen = game.screen.play
     game.level.player.die(game.level)
     for _ in range(120):
         game.screen.update()
-    snap(f"{number + 4:02d}_derrota")
-    game.screen = menu.CreditsScreen(game, None)
-    snap(f"{number + 5:02d}_creditos")
+    snap("derrota")
     print(f"Capturas salvas em {OUT}")
     pygame.quit()
 

@@ -19,11 +19,29 @@ DEFAULT_PROGRESS = {
 DEFAULT_CONFIG = {"music_volume": 0.6, "sfx_volume": 0.8, "fullscreen": False}
 
 
+def _web_storage():
+    """Armazenamento do navegador (localStorage), usado só na versão web."""
+    import platform                      # no pygbag este módulo dá acesso à página
+    return platform.window.localStorage
+
+
+def _load_text(path):
+    """Lê o texto salvo: do navegador na versão web, de arquivo no computador."""
+    if S.WEB:
+        try:
+            value = _web_storage().getItem("leo_" + path.name)
+            text = str(value) if value else ""
+            return text if text.startswith("{") else None
+        except Exception:                # noqa: BLE001 - navegador sem armazenamento
+            return None
+    with open(path, "r", encoding="utf-8") as handle:
+        return handle.read()
+
+
 def _read(path, default):
     data = dict(default)
     try:
-        with open(path, "r", encoding="utf-8") as handle:
-            loaded = json.load(handle)
+        loaded = json.loads(_load_text(path) or "")
         if isinstance(loaded, dict):
             for key in default:
                 if key in loaded and isinstance(loaded[key], type(default[key])) \
@@ -35,6 +53,12 @@ def _read(path, default):
 
 
 def _write(path, data):
+    if S.WEB:
+        try:
+            _web_storage().setItem("leo_" + path.name, json.dumps(data, ensure_ascii=False))
+            return True
+        except Exception:                # noqa: BLE001
+            return False
     try:
         S.SAVE_DIR.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as handle:
@@ -51,6 +75,8 @@ def new_progress():
 
 
 def has_save():
+    if S.WEB:
+        return _load_text(PROGRESS_FILE) is not None
     return PROGRESS_FILE.is_file()
 
 
@@ -68,6 +94,12 @@ def save_progress(progress):
 
 
 def clear_progress():
+    if S.WEB:
+        try:
+            _web_storage().removeItem("leo_" + PROGRESS_FILE.name)
+        except Exception:                # noqa: BLE001
+            pass
+        return
     try:
         PROGRESS_FILE.unlink()
     except OSError:

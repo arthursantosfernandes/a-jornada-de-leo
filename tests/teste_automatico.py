@@ -161,7 +161,12 @@ def test_menus(game):
     game.frame()
     check(type(game.screen).__name__ == "MainMenu", "o jogo abre no menu principal")
     press(game, pygame.K_DOWN)                               # CONTINUAR está desabilitado: pula
-    check(game.screen.options[game.screen.selected][0] == "settings", "opção desabilitada é pulada")
+    check(game.screen.options[game.screen.selected][0] == "help", "opção desabilitada é pulada")
+    press(game, pygame.K_RETURN)
+    check(type(game.screen).__name__ == "HowToPlayScreen", "COMO JOGAR explica os controles")
+    press(game, pygame.K_RETURN)
+    check(type(game.screen).__name__ == "MainMenu", "COMO JOGAR volta ao menu")
+    press(game, pygame.K_DOWN)
     press(game, pygame.K_RETURN)
     check(type(game.screen).__name__ == "SettingsScreen", "CONFIGURAÇÕES abre")
     before = game.audio.music_volume
@@ -181,6 +186,8 @@ def test_menus(game):
     press(game, pygame.K_RETURN)
     check(type(game.screen).__name__ == "StoryScreen", "NOVO JOGO mostra a história")
     press(game, pygame.K_RETURN)
+    press(game, pygame.K_RETURN)
+    check(type(game.screen).__name__ == "HowToPlayScreen", "os controles aparecem antes da fase 1")
     press(game, pygame.K_RETURN)
     check(game.level is not None and game.level.index == 0, "a primeira fase começa")
 

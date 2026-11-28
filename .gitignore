@@ -5,9 +5,13 @@ __pycache__/
 # Save e configuracoes locais do jogo
 dados/*.json
 
-# Arquivos gerados pelas ferramentas
-assets/images/_exportados/
-docs/capturas/
-
 # Editor
 .vscode/
+
+# Executavel gerado pelo PyInstaller
+build/
+dist/
+*.spec
+
+# Versao web gerada pelo pygbag
+web_build/

@@ -1,10 +1,13 @@
 """Carregamento e cache de imagens, textos e brilhos.
 
 Regra de carregamento de cada sprite (chave no formato "pasta/nome"):
-  1. Se existir o arquivo assets/images/<chave>.png, ele é usado. O PNG é uma
+  1. Se existir o arquivo assets/img/<chave>.png, ele é usado. O PNG é uma
      "tira" horizontal com todos os quadros da animação lado a lado.
   2. Se o arquivo não existir (ou estiver corrompido), o sprite é desenhado por
      código pelo módulo art.py. Assim o jogo nunca quebra por falta de imagem.
+
+Os PNGs de assets/img/ foram gerados a partir de art.py por
+tools/exportar_sprites.py; podem ser editados em qualquer editor de imagem.
 
 Tudo é carregado uma única vez e guardado em cache.
 """

@@ -4,8 +4,10 @@ O jogo NUNCA quebra por causa de áudio: se não houver placa de som, ou se um
 arquivo estiver faltando, o som simplesmente não toca.
 
 Arquivos esperados:
-  assets/sounds/music/<nome>.ogg     (menu, forest, volcano, ice, castle, boss, ending)
-  assets/sounds/effects/<nome>.ogg   (jump, shoot, coin, ...)
+  assets/sons/musicas/<nome>.ogg   (menu, forest, volcano, ice, castle, boss, ending)
+  assets/sons/efeitos/<nome>.ogg   (jump, shoot, coin, ...)
+
+Efeitos tocam com pygame.mixer.Sound e as trilhas com pygame.mixer.music.
 """
 import pygame
 

@@ -1,13 +1,18 @@
 # Integrantes e responsabilidades
 
-Projeto desenvolvido individualmente, com auxílio de inteligência artificial.
+Grupo **G14** – Engenharia de Software, Universidade São Judas Tadeu.
 
-| Integrante | Responsabilidades |
+| Integrante | RA |
 |---|---|
-| Arthur dos Santos Oliveira | Concepção do jogo, história, definição das mecânicas e das fases, direção do desenvolvimento, testes e apresentação |
+| Arthur dos Santos Oliveira | 8261106059 |
+| Murilo Peliteiro Pinto | 826173606 |
+| Heitor Crevelaire de Castro | 826173607 |
+| João Vitor Miranda de Castro | 826140854 |
+| Diogo Crisante de Almeida | 82619554 |
+| Felipe Bartolomeu | 8261102709 |
 
-- **Curso:** Engenharia de Software – Universidade São Judas Tadeu
-- **Disciplina / professor(a):** (preencher)
-- **Ferramenta de apoio:** assistente de IA, usado na programação, na arte gerada por código e na trilha sonora sintetizada
+- **Unidade curricular:** Usabilidade, desenvolvimento web, mobile e jogos
+- **Professor:** Fabio Tadeu Doro
+- **Uso de IA:** Claude (Anthropic), usado na programação, na arte gerada por código, na trilha sonora sintetizada e na documentação; declaração completa no item 9 do README
 
-Os nomes exibidos na tela de CRÉDITOS do jogo ficam em `src/settings.py`, na lista `CREDITS`.
+O que cada integrante fez está no item 6 do README. Os nomes exibidos na tela de CRÉDITOS do jogo ficam em `src/settings.py`, na lista `CREDITS`.
